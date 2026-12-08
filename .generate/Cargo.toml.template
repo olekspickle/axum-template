@@ -34,7 +34,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 serde_default_utils = {version =  "0.3.1", features = ["inline"] }
 strum = { version = "0.28.0", features = ["derive"] }
-surrealdb = { version = "3.3", optional = true }
+surrealdb = { version = "4.0", optional = true }
 sqlx = { version = "0.9", features = ["runtime-tokio", "sqlite", "chrono", "uuid"], optional = true }
 thiserror = "2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
@@ -46,7 +46,7 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 uuid = { version = "1", features = ["v4", "serde"] }
 utoipa = { version = "6", features = ["chrono"] }
 utoipa-swagger-ui = { version = "10", features = ["axum"] }
-zip = { version = "8", default-features = false, features = ["aes-crypto"] }
+zip = { version = "9", default-features = false, features = ["aes-crypto"] }
 
 [dev-dependencies]
 tower = "0.5"
