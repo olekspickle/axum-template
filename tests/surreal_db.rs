@@ -15,7 +15,7 @@ async fn connect() -> Option<Box<dyn Db>> {
 
     let mut config = Config::load("config.toml").expect("config");
     config.db.surreal.url =
-        std::env::var("SURREAL_TEST_URL").unwrap_or_else(|_| "ws://localhost:8000".into());
+        std::env::var("SURREAL_TEST_URL").unwrap_or_else(|_| "ws://127.0.0.1:8000".into());
     // Isolate each run so repeated tests don't collide on unique indexes.
     config.db.surreal.namespace = format!("test_{}", uuid::Uuid::new_v4().simple());
 

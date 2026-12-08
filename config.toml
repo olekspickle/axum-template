@@ -16,7 +16,7 @@ admin_username = "admin"
 path = "posts.db"
 
 [db.surreal]
-url = "ws://localhost:8000"
+url = "ws://127.0.0.1:8000"
 username = "root"
 # Dev fallback only. In production set the SURREAL_PASSWORD env var.
 password = "root"

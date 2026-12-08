@@ -52,7 +52,7 @@ pub struct DbParams {
 #[serde_inline_default]
 #[derive(Debug, Clone, Deserialize)]
 pub struct SurrealParams {
-    #[serde_inline_default("ws://localhost:8000".into())]
+    #[serde_inline_default("ws://127.0.0.1:8000".into())]
     pub url: String,
     #[serde_inline_default("root".into())]
     pub username: String,
@@ -69,7 +69,7 @@ pub struct SurrealParams {
 impl Default for SurrealParams {
     fn default() -> Self {
         Self {
-            url: "ws://localhost:8000".into(),
+            url: "ws://127.0.0.1:8000".into(),
             username: "root".into(),
             password: "root".into(),
             namespace: "studio".into(),

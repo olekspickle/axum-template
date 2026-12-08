@@ -26,6 +26,8 @@ test: # Run the test suite (surreal tests are skipped unless a server is reachab
 
 test-surreal: # Round-trip the SurrealDB backend against a throwaway server
     docker run -d --rm --name surreal-test -p 8000:8000 surrealdb/surrealdb:v3 start --user root --pass root memory
+    # A warm build can reach the tests before the server listens; they'd silently skip.
+    for i in $(seq 30); do curl -sf http://127.0.0.1:8000/health >/dev/null && break; sleep 1; done
     cargo test --no-default-features --features surreal --all-targets; \
         docker stop surreal-test
 
